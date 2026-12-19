@@ -3,94 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop</title>
-<!-- You don't need to change this file. Everything for each shop is in 1-SHOP-DETAILS.js -->
+<title>Hair salon</title>
+<!-- You don't need to change this file. Everything is in 1-SHOP-DETAILS.js -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap">
 <style>
-  :root { --main: #6b1f1f; --on-main: #fff6e3; --paper: #fbf1ee; --card: #fffaf8; --ink: #2f2117; --soft: #67523f; --brass: #b08a45; --wa: #1c6544; }
+  :root { --main: #43213c; --on-main: #fbf7f4; --paper: #fbf7f4; --blush: #f1e2de; --ink: #231a21; --soft: #6c5f69; --line: #e3d6d2; --rose: #b4707a;
+    --serif: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif; }
   * { box-sizing: border-box; margin: 0; }
   [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { font: 18px/1.6 Georgia, "Times New Roman", serif; color: var(--ink); background: var(--paper); overflow-wrap: break-word; }
-  h1, h2, h3, .tag, dialog h2 { font-family: "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", Georgia, serif; }
-  img { display: block; width: 100%; object-fit: cover; background: #dcc9a6; }
-  a { color: inherit; text-underline-offset: 3px; }
-  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 52px 0; }
-  h2 { font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.15; font-weight: 700; margin-bottom: 22px; text-wrap: balance; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+  body { font: 300 17px/1.65 Jost, "Segoe UI", system-ui, sans-serif; color: var(--ink); background: var(--paper); overflow-wrap: break-word; }
+  img { display: block; width: 100%; object-fit: cover; background: var(--blush); }
+  a { color: inherit; text-underline-offset: 4px; }
+  :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+  h1, h2, h3, .brand, .price { font-family: var(--serif); font-weight: 600; }
+  h2 { font-size: clamp(2.3rem, 7vw, 3.4rem); line-height: 1.05; font-weight: 500; }
+  section { padding: 64px 0; }
+  .eyebrow { font-size: .78rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--rose); margin-bottom: 14px; }
 
-  /* Photo with the painted shop sign hanging over its bottom edge */
-  .hero { height: clamp(300px, 58vw, 600px); }
-  .sign { position: relative; width: min(760px, calc(100% - 32px)); margin: -84px auto 0; padding: 30px 24px 28px; text-align: center;
-    background: var(--main); color: var(--on-main); outline: 2px solid var(--brass); outline-offset: -10px; box-shadow: 0 10px 24px rgba(47,33,23,.35); }
-  .sign.alone { margin-top: 32px; }
-  h1 { font-size: clamp(1.9rem, 7.2vw, 3.5rem); line-height: 1.1; font-weight: 700; text-wrap: balance; }
-  .sign p { margin-top: 10px; font-size: 1.1rem; font-style: italic; text-wrap: balance; }
+  .top { position: sticky; top: 0; z-index: 6; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { font-size: 1.5rem; text-decoration: none; line-height: 1.1; }
+  .top nav { display: none; gap: 30px; font-size: .95rem; font-weight: 400; }
+  .top nav a { text-decoration: none; padding: 8px 0; }
+  .top nav a:hover { color: var(--rose); }
 
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 10px 24px; border: 2px solid var(--ink);
-    border-radius: 3px; font: 700 1.05rem/1.2 Georgia, serif; text-decoration: none; text-align: center; background: var(--card); color: var(--ink); cursor: pointer; }
-  .btn.wa { background: var(--wa); border-color: var(--wa); color: #fff; }
-  .btn:hover { filter: brightness(.92); }
-  .btn svg { width: 24px; height: 24px; flex: none; }
-  .sign .btn { display: none; margin-top: 22px; border-color: #fff6e3; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 30px; border: 1px solid var(--main); border-radius: 100px;
+    font: 500 .92rem/1.2 Jost, "Segoe UI", sans-serif; letter-spacing: .06em; text-decoration: none; text-align: center; color: var(--ink); background: transparent; }
+  .btn.fill { background: var(--main); color: var(--on-main); }
+  .btn:hover { filter: brightness(1.15); }
+  .top .btn { display: none; min-height: 42px; padding: 8px 22px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-  /* Gallery */
-  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 16px; }
-  .item { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .pic { display: block; position: relative; padding: 7px; background: var(--card); border: 1px solid var(--brass); box-shadow: 0 3px 8px rgba(47,33,23,.18); }
-  .pic img { aspect-ratio: 1; }
-  .item:hover .pic { box-shadow: 0 6px 16px rgba(47,33,23,.35); }
-  .item h3 { font-size: 1.15rem; line-height: 1.25; margin-top: 12px; }
-  .item .text { display: none; color: var(--soft); font-size: 1rem; line-height: 1.5; margin-top: 4px; }
-  /* Paper price tag with a hole for the string */
-  .tag { display: inline-block; padding: 5px 14px 5px 30px; font-weight: 700; font-size: 1.05rem; line-height: 1.4; color: var(--ink);
-    background: radial-gradient(circle at 17px 50%, var(--ink) 3.5px, var(--card) 4px);
-    clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%); }
-  .tag.sold { color: var(--on-main); background: radial-gradient(circle at 17px 50%, var(--on-main) 3.5px, var(--main) 4px); }
-  .pic .tag { position: absolute; right: 0; bottom: 18px; max-width: 100%; }
+  .hero .wrap { display: grid; gap: 34px; padding-top: 44px; padding-bottom: 8px; text-align: center; }
+  h1 { font-size: clamp(2.2rem, 11.8vw, 4.9rem); line-height: 1; letter-spacing: -.015em; overflow-wrap: anywhere; }
+  .hero .lead { font-size: 1.15rem; color: var(--soft); max-width: 26em; margin: 18px auto 0; }
+  .hero .buttons { justify-content: center; }
+  /* The arch echoes a salon mirror */
+  .arch { width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 4/5; border-radius: 500px 500px 14px 14px; }
 
-  .about { background: var(--main); color: var(--on-main); border-block: 3px double var(--brass); }
-  .about p { font-size: 1.2rem; max-width: 36em; white-space: pre-line; }
+  .services .head { margin-bottom: 30px; }
+  .list { list-style: none; padding: 0; }
+  .list li { display: grid; grid-template-columns: 1fr auto; column-gap: 18px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .list li:last-child { border-bottom: 1px solid var(--line); }
+  .list h3 { font-size: 1.55rem; line-height: 1.2; }
+  .list p { grid-column: 1; color: var(--soft); font-size: .98rem; }
+  .list .price { grid-column: 2; grid-row: 1; font-size: 1.35rem; text-align: right; }
+  .list .book { grid-column: 2; grid-row: 2; justify-self: end; font-size: .9rem; font-weight: 500; padding: 4px 0; }
+  .note { margin-top: 16px; font-size: .92rem; color: var(--soft); }
 
-  .visit { display: grid; gap: 48px; }
+  .gallery { background: var(--blush); }
+  .gallery h2 { margin-bottom: 30px; text-align: center; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  figure { position: relative; aspect-ratio: 3/4; overflow: hidden; border-radius: 12px; }
+  figure img, .soon { width: 100%; height: 100%; }
+  .soon { display: flex; align-items: center; justify-content: center; padding: 12px 12px 40px; text-align: center; font: italic 500 1.25rem/1.2 var(--serif); color: var(--soft);
+    background: linear-gradient(160deg, #fbf7f4, #e6cfca); }
+  figcaption { position: absolute; left: 10px; bottom: 10px; max-width: calc(100% - 20px); padding: 4px 14px; border-radius: 100px; background: var(--paper); font-size: .85rem; font-weight: 400; }
+
+  .about { background: var(--main); color: var(--on-main); text-align: center; }
+  .about .eyebrow { color: inherit; opacity: .75; }
+  .about p.text { max-width: 30em; margin: 0 auto; font: italic 500 clamp(1.5rem, 4.4vw, 2.1rem)/1.4 var(--serif); white-space: pre-line; }
+
+  .visit .wrap { display: grid; gap: 52px; }
+  .visit h2 { margin-bottom: 22px; }
   table { border-collapse: collapse; width: 100%; }
-  th, td { padding: 12px 0; border-bottom: 1px solid var(--brass); text-align: left; font-weight: 400; vertical-align: top; }
-  td { text-align: right; font-weight: 700; padding-left: 16px; }
-  .contact p { margin-bottom: 12px; overflow-wrap: anywhere; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-  footer { border-top: 3px double var(--brass); padding: 24px 0; color: var(--soft); font-size: 1rem; text-align: center; }
+  th, td { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 300; vertical-align: top; }
+  td { text-align: right; font-weight: 400; padding-left: 16px; }
+  .contact p { margin-bottom: 8px; overflow-wrap: anywhere; font-size: 1.15rem; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: .9rem; color: var(--soft); text-align: center; }
 
-  /* One item, seen larger */
-  dialog { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 18px; border: 1px solid var(--brass); background: var(--card); color: var(--ink); overflow: auto; }
-  dialog::backdrop { background: rgba(30,20,12,.8); }
-  dialog img { height: min(52vh, 480px); object-fit: contain; }
-  dialog h2 { font-size: 1.6rem; margin: 16px 0 6px; }
-  dialog .tag { margin-top: 12px; background-color: var(--paper); }
-  dialog .tag:not(.sold) { background: radial-gradient(circle at 17px 50%, var(--ink) 3.5px, var(--paper) 4px); }
-  dialog .btn { flex: 1 1 auto; }
-
-  /* Phone: buttons always within reach of a thumb */
-  .bar { position: fixed; inset: auto 0 0 0; z-index: 5; display: flex; gap: 10px; background: var(--card); border-top: 1px solid var(--brass);
+  /* Phone: call and directions always under your thumb */
+  .bar { position: fixed; inset: auto 0 0 0; z-index: 6; display: flex; gap: 10px; background: var(--paper); border-top: 1px solid var(--line);
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
-  .bar .btn { flex: 1; padding: 8px; font-size: 1rem; }
-  body.has-bar { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  .bar .btn { flex: 1; padding: 8px; min-height: 50px; }
+  body.has-bar { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 
-  @media (min-width: 720px) {
+  @media (min-width: 820px) {
     .bar { display: none; }
     body.has-bar { padding-bottom: 0; }
-    .sign { padding: 40px 48px 38px; margin-top: -130px; }
-    .sign .btn { display: inline-flex; }
-    section { padding: 76px 0; }
-    .items { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
-    .item .text { display: block; }
-    .item h3 { font-size: 1.3rem; }
-    .about .wrap, .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
-    .about .wrap { grid-template-columns: 1fr 2fr; gap: 48px; }
+    .top nav { display: flex; }
+    .top .btn { display: inline-flex; }
+    section { padding: 104px 0; }
+    .hero .wrap { grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; text-align: left; padding-top: 64px; padding-bottom: 0; }
+    .hero .wrap.alone { grid-template-columns: 1fr; text-align: center; }
+    .hero .lead { margin-left: 0; }
+    h1 { font-size: min(4.9rem, 6.4vw); }
+    .hero .buttons { justify-content: flex-start; }
+    .alone .lead { margin-left: auto; }
+    .alone .buttons { justify-content: center; }
+    .services .wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: start; }
+    .services .head { position: sticky; top: 110px; }
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .visit .wrap { grid-template-columns: 1fr 1fr; gap: 88px; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   .oops { max-width: 34em; margin: 60px auto; padding: 0 20px; }
   .oops li { margin: 8px 0; }
-  .fix { padding: 14px 20px; background: #ffe08a; color: #2f2117; font-weight: 700; text-align: center; }
+  .fix { padding: 14px 20px; background: #ffe08a; color: #2f2117; font-weight: 500; text-align: center; }
 </style>
 </head>
 <body>
@@ -108,27 +120,35 @@
 
 <div id="page" hidden>
   <p id="fix" class="fix" hidden></p>
-  <header>
-    <img id="heroPhoto" class="hero" alt="">
-    <div id="sign" class="sign"><h1 id="name"></h1><p id="tagline"></p><div id="sign-button"></div></div>
-  </header>
+  <header class="top"><div class="wrap">
+    <a id="brand" class="brand" href="#"></a>
+    <nav aria-label="Page sections"><a id="to-services" href="#services-part">Services</a><a id="to-gallery" href="#gallery-part">Gallery</a><a id="to-visit" href="#visit-part">Visit</a></nav>
+    <span id="top-button"></span>
+  </div></header>
 
   <main>
-    <section id="items-part"><div class="wrap"><h2 id="galleryTitle"></h2><div id="items" class="items"></div></div></section>
-    <section id="about-part" class="about"><div class="wrap"><h2 id="aboutTitle"></h2><p id="about"></p></div></section>
-    <section id="visit-part"><div class="wrap visit">
+    <section class="hero" style="padding:0 0 24px"><div id="hero" class="wrap">
+      <div><p id="eyebrow" class="eyebrow"></p><h1 id="name"></h1><p id="tagline" class="lead"></p><div id="hero-buttons" class="buttons"></div></div>
+      <img id="heroPhoto" class="arch" alt="" fetchpriority="high">
+    </div></section>
+
+    <section id="services-part" class="services"><div class="wrap">
+      <div class="head"><h2 id="servicesTitle"></h2><p id="priceNote" class="note"></p></div>
+      <ul id="services" class="list"></ul>
+    </div></section>
+
+    <section id="gallery-part" class="gallery"><div class="wrap"><h2 id="galleryTitle"></h2><div id="gallery" class="grid"></div></div></section>
+
+    <section id="about-part" class="about"><div class="wrap"><h2 id="aboutTitle" class="eyebrow" style="font-family:inherit"></h2><p id="about" class="text"></p></div></section>
+
+    <section id="visit-part" class="visit"><div class="wrap">
       <div id="hours-part"><h2 id="hoursTitle"></h2><table><tbody id="hours"></tbody></table></div>
-      <div id="contact-part" class="contact"><h2>Visit or get in touch</h2><div id="contact"></div><div id="buttons" class="buttons"></div></div>
+      <div id="contact-part" class="contact"><h2>Find us</h2><div id="contact"></div><div id="buttons" class="buttons"></div></div>
     </div></section>
   </main>
 
   <footer><div class="wrap" id="foot"></div></footer>
-  <nav id="bar" class="bar" aria-label="Contact the shop"></nav>
-
-  <dialog id="big" aria-labelledby="big-name">
-    <img id="big-photo" alt=""><h2 id="big-name"></h2><p id="big-text"></p><span id="big-price" class="tag"></span>
-    <div class="buttons"><span id="big-ask" style="display:contents"></span><button id="big-close" class="btn" type="button">Close</button></div>
-  </dialog>
+  <nav id="bar" class="bar" aria-label="Contact the salon"></nav>
 </div>
 
 <noscript><p class="oops">Please turn on JavaScript to see this page.</p></noscript>
@@ -149,8 +169,6 @@
   // Fill in some words, or hide the space if they were left empty.
   function fill(id, text) { $(id).textContent = text || ''; $(id).hidden = !text; }
   function setPhoto(img, file, alt) {
-    img.hidden = !file;
-    if (!file) { img.removeAttribute('src'); return; }
     img.alt = alt || '';
     img.onerror = function () { img.alt = 'Photo not found: ' + file; };
     img.src = /^https?:/.test(file) ? file : 'photos/' + encodeURIComponent(file);
@@ -160,11 +178,6 @@
     a.href = href;
     if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
     return a;
-  }
-  function priceTag(e, price) {
-    e.textContent = price || ''; e.hidden = !price;
-    e.className = 'tag' + (/^sold$/i.test((price || '').trim()) ? ' sold' : '');
-    return e;
   }
 
   // Colour, with dark or light writing on it, whichever is easier to read.
@@ -176,58 +189,58 @@
     });
     var light = .2126 * p[0] + .7152 * p[1] + .0722 * p[2], root = document.documentElement.style;
     root.setProperty('--main', s.colour);
-    root.setProperty('--on-main', light > .2 ? '#1d130c' : '#fff6e3');
+    root.setProperty('--on-main', light > .2 ? '#1d141b' : '#fbf7f4');
   }
 
   // WhatsApp wants digits only, starting with the country code.
   var wa = (s.whatsapp || '').replace(/\(0\)/g, '').replace(/\D/g, '').replace(/^00/, '');
   if (wa.charAt(0) === '0') {
-    fill('fix', 'The WhatsApp number in 1-SHOP-DETAILS.js needs the country code instead of the first 0. For example, 087 123 4567 becomes 353 87 123 4567.');
+    fill('fix', 'The WhatsApp number in 1-SHOP-DETAILS.js needs the country code instead of the first 0. For example, 07700 123456 becomes 44 7700 123456.');
     wa = '';
   }
-  function whatsapp(label, message) {
-    var a = link('', 'https://wa.me/' + wa + (message ? '?text=' + encodeURIComponent(message) : ''), 'btn wa');
-    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M8 10.5h8M8 14h5" stroke-linecap="round"/></svg>';
-    a.appendChild(make('span', label));
-    return a;
+  function whatsapp(label, message, cls) {
+    return link(label, 'https://wa.me/' + wa + (message ? '?text=' + encodeURIComponent(message) : ''), cls);
   }
+  var tel = s.phone && 'tel:' + s.phone.replace(/[^\d+]/g, '');
+  var map = s.address && 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((s.name ? s.name + ', ' : '') + s.address);
 
-  document.title = s.name || 'Shop';
+  document.title = s.name || 'Hair salon';
   var d = make('meta'); d.name = 'description'; d.content = s.tagline || ''; document.head.appendChild(d);
 
-  setPhoto($('heroPhoto'), s.heroPhoto, s.name);
-  if (!s.heroPhoto) $('sign').classList.add('alone');
+  $('brand').textContent = s.name || '';
+  fill('eyebrow', s.eyebrow);
   fill('name', s.name);
   fill('tagline', s.tagline);
-  if (wa) $('sign-button').appendChild(whatsapp('Message us on WhatsApp', s.whatsappMessage));
-  else if (s.phone) $('sign-button').appendChild(link('Call to book', 'tel:' + s.phone.replace(/[^\d+]/g, ''), 'btn'));
+  if (s.heroPhoto) setPhoto($('heroPhoto'), s.heroPhoto, s.name);
+  else { $('heroPhoto').hidden = true; $('hero').classList.add('alone'); }
+  if (tel) $('top-button').appendChild(link('Call to book', tel, 'btn fill'));
+  if (tel) $('hero-buttons').appendChild(link('Call to book', tel, 'btn fill'));
+  if (wa) $('hero-buttons').appendChild(whatsapp('WhatsApp us', s.whatsappMessage, 'btn'));
+  if (map) $('hero-buttons').appendChild(link('Directions', map, 'btn'));
 
-  var big = $('big');
-  function open(i) {
-    setPhoto($('big-photo'), i.photo, i.name);
-    fill('big-name', i.name); fill('big-text', i.text); priceTag($('big-price'), i.price);
-    $('big-ask').textContent = '';
-    if (wa && !$('big-price').classList.contains('sold'))
-      $('big-ask').appendChild(whatsapp('Book this', 'Hello, I would like to book: ' + i.name + (i.price ? ' (' + i.price + ')' : '')));
-    big.showModal(); big.scrollTop = 0;
-  }
-  $('big-close').onclick = function () { big.close(); };
-  big.onclick = function (e) { if (e.target === big) big.close(); };
-
-  var items = s.items || [];
-  fill('galleryTitle', s.galleryTitle);
-  $('items-part').hidden = !items.length;
-  items.forEach(function (i) {
-    var box = make('article'), b = make('button', '', 'item'), pic = make('span', '', 'pic'), img = make('img');
-    b.type = 'button'; b.onclick = function () { open(i); };
-    img.loading = 'lazy'; setPhoto(img, i.photo, i.name);
-    pic.appendChild(img);
-    if (i.price) pic.appendChild(priceTag(make('span'), i.price));
-    b.appendChild(pic);
-    if (i.name) b.appendChild(make('h3', i.name));
-    if (i.text) b.appendChild(make('p', i.text, 'text'));
-    box.appendChild(b); $('items').appendChild(box);
+  var services = s.services || [];
+  fill('servicesTitle', s.servicesTitle);
+  fill('priceNote', s.priceNote);
+  services.forEach(function (i) {
+    var li = make('li');
+    li.appendChild(make('h3', i.name));
+    if (i.price) li.appendChild(make('span', i.price, 'price'));
+    if (i.text) li.appendChild(make('p', i.text));
+    if (wa) li.appendChild(whatsapp('Book', 'Hello, I would like to book: ' + i.name, 'book'));
+    $('services').appendChild(li);
   });
+  $('services-part').hidden = $('to-services').hidden = !services.length;
+
+  var gallery = s.gallery || [];
+  fill('galleryTitle', s.galleryTitle);
+  gallery.forEach(function (g) {
+    var f = make('figure');
+    if (g.photo) { var img = make('img'); img.loading = 'lazy'; img.decoding = 'async'; setPhoto(img, g.photo, g.caption); f.appendChild(img); }
+    else f.appendChild(make('div', 'Photo coming soon', 'soon'));
+    if (g.caption) f.appendChild(make('figcaption', g.caption));
+    $('gallery').appendChild(f);
+  });
+  $('gallery-part').hidden = $('to-gallery').hidden = !gallery.length;
 
   fill('aboutTitle', s.aboutTitle);
   fill('about', s.about);
@@ -241,8 +254,6 @@
     tr.appendChild(th); tr.appendChild(make('td', h[1])); $('hours').appendChild(tr);
   });
 
-  var tel = s.phone && 'tel:' + s.phone.replace(/[^\d+]/g, '');
-  var map = s.address && 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((s.name ? s.name + ', ' : '') + s.address);
   function line(node) { var q = make('p'); q.appendChild(node); $('contact').appendChild(q); }
   if (s.address) line(make('span', s.address));
   if (tel) line(link(s.phone, tel));
@@ -251,16 +262,16 @@
   if (s.instagram) line(link('Instagram', s.instagram));
 
   ['buttons', 'bar'].forEach(function (id) {
-    if (wa) $(id).appendChild(whatsapp('WhatsApp', s.whatsappMessage));
-    else if (tel) $(id).appendChild(link('Call us', tel, 'btn'));
+    if (tel) $(id).appendChild(link('Call us', tel, 'btn fill'));
+    if (wa) $(id).appendChild(whatsapp('WhatsApp', s.whatsappMessage, 'btn'));
     if (map) $(id).appendChild(link('Directions', map, 'btn'));
     $(id).hidden = !$(id).children.length;
   });
-  $('contact-part').hidden = !$('contact').children.length && $('buttons').hidden;
-  $('visit-part').hidden = $('contact-part').hidden && $('hours-part').hidden;
+  $('contact-part').hidden = !$('contact').children.length;
+  $('visit-part').hidden = $('to-visit').hidden = $('contact-part').hidden && $('hours-part').hidden;
   if (!$('bar').hidden) document.body.classList.add('has-bar');
 
-  $('foot').textContent = '© ' + new Date().getFullYear() + ' ' + (s.name || '');
+  $('foot').textContent = '© ' + new Date().getFullYear() + ' ' + (s.name || '') + (s.address ? ' · ' + s.address : '');
   $('page').hidden = false;
 })();
 </script>
